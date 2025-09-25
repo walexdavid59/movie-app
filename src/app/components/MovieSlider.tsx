@@ -3,7 +3,7 @@
 import { useKeenSlider } from "keen-slider/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface Movie {
   id: number;
@@ -32,7 +32,6 @@ export default function MovieSlider({ movies }: MovieSliderProps) {
     },
   });
 
-  // Guard: don’t render slider until movies are loaded
   if (!movies || movies.length === 0) {
     return (
       <div className="flex items-center justify-center h-64 text-gray-400">
@@ -67,7 +66,7 @@ export default function MovieSlider({ movies }: MovieSliderProps) {
                 idx === currentSlide ? "scale-110" : "scale-90 opacity-70"
               }`}
             >
-              <div className="relative w-[160px] h-[240px] md:w-[200px] h-[300px]">
+              <div className="relative w-[160px] h-[240px] h-[300px] md:w-[200px]">
                 <Image
                   src={poster}
                   alt={movie.title}

@@ -3,11 +3,19 @@
 import { useEffect, useState } from "react";
 import MovieSlider from "./components/MovieSlider";
 
+// ✅ Define Movie type outside the component
+interface Movie {
+  id: number;
+  title: string;
+  poster_path: string | null; // not the same as above
+}
+
 export default function MoviesPage() {
-  const [movies, setMovies] = useState<any[]>([]);
+  const [movies, setMovies] = useState<Movie[]>([]);
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []); // fix hydration mismatch
+  // Fix hydration mismatch
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     async function fetchMovies() {
