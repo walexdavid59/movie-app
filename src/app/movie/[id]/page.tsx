@@ -7,15 +7,34 @@ interface MoviePageProps {
   params: { id: string };
 }
 
+interface Genre {
+  id: number;
+  name: string;
+}
+
+interface Movie {
+  title: string;
+  poster_path: string | null;
+  release_date: string;
+  adult: boolean;
+  runtime: number;
+  vote_average: number;
+  overview: string;
+  original_title: string;
+  status: string;
+  original_language: string;
+  budget: number;
+  revenue: number;
+  genres: Genre[];
+}
+
 export default async function MoviePage({ params }: MoviePageProps) {
   const { id } = params;
 
-  // ✅ Ensure API key is set
   if (!process.env.NEXT_PUBLIC_TMDB_API_KEY) {
     throw new Error("Missing TMDB API key in environment variables");
   }
 
-  // ✅ Fetch movie details (no cache)
   const res = await fetch(
     `https://api.themoviedb.org/3/movie/${id}?api_key=${process.env.NEXT_PUBLIC_TMDB_API_KEY}&language=en-US`,
     { cache: "no-store" }
@@ -25,13 +44,15 @@ export default async function MoviePage({ params }: MoviePageProps) {
     throw new Error("Failed to fetch movie data");
   }
 
-  const movie = await res.json();
+  const movie: Movie = await res.json();
 
   return (
     <main className="flex flex-col items-center py-12 min-h-screen text-gray-100 bg-gray-950">
       <div className="px-6 w-full max-w-6xl">
         {/* Header */}
-        <h1 className="mb-8 text-3xl font-bold text-teal-400">Single Softcode Movie API</h1>
+        <h1 className="mb-8 text-3xl font-bold text-teal-400">
+          Single Softcode Movie API
+        </h1>
 
         {/* Movie Card */}
         <div className="overflow-hidden flex flex-col bg-gray-900 rounded-2xl shadow-lg md:flex-row">
@@ -63,7 +84,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
                   {movie.adult ? "R" : "PG-13"}
                 </span>
                 {movie.release_date || "Unknown Date"} •{" "}
-                {movie.genres?.map((g: any) => g.name).join(", ") || "No Genres"} •{" "}
+                {movie.genres?.map((g: Genre) => g.name).join(", ") || "No Genres"} •{" "}
                 {movie.runtime
                   ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
                   : "N/A"}
@@ -81,7 +102,9 @@ export default async function MoviePage({ params }: MoviePageProps) {
             {/* Overview */}
             <div className="mt-8">
               <h3 className="mb-2 text-xl font-semibold text-white">Overview</h3>
-              <p className="text-gray-300">{movie.overview || "No overview available."}</p>
+              <p className="text-gray-300">
+                {movie.overview || "No overview available."}
+              </p>
             </div>
 
             {/* Additional Info */}
