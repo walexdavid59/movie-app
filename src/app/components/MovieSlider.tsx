@@ -61,7 +61,7 @@ export default function MovieSlider({ movies }: MovieSliderProps) {
           return (
             <Link
               key={movie.id}
-              href={`/movies/${movie.id}`}
+              href={`/movie/${movie.id}`}
               className={`keen-slider__slide flex flex-col items-center transition-transform duration-300 ${
                 idx === currentSlide ? "scale-110" : "scale-90 opacity-70"
               }`}
